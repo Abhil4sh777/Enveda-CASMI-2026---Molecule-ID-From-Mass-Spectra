@@ -8,6 +8,14 @@ nbclient>=0.10
 rdkit>=2024.9
 torch>=2.3
 requests>=2.31
+# Layer 1 (neutral-mass filter, ModifiedCosine retrieval, per-compound ranking) adds no new
+# package: neutral mass is `precursor_mz - ADDUCT_SHIFTS[adduct]`, plain NumPy arithmetic
+# (`numpy`), and the table `ADDUCT_SHIFTS` is a literal in the notebook. The filter uses the
+# `adduct` column of `train_preprocessed.parquet`, so `pyarrow` must stay >= 15.0.
+# Re-running the affected cells (§4 and §6) headless uses `nbclient` and `nbformat`, which are
+# already pinned below; the cached Layer 2 artifacts (`structural_candidates.sqlite`,
+# `layer2_candidate_scores.csv`, `validation_layer2_candidate_scores.csv`) are reused, so no
+# download and no extra package are needed.
 # Layer 3 (score ensembling, InChIKey deduplication, MRR@25) adds no new package:
 # it uses RDKit (`rdMolStandardize.TautomerEnumerator`, `Chem.MolToInchiKey`) and the
 # standard library (`sqlite3`, `hashlib`, `itertools`). The InChIKey support comes from
