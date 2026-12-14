@@ -8,3 +8,7 @@ nbclient>=0.10
 rdkit>=2024.9
 torch>=2.3
 requests>=2.31
+# Layer 3 (score ensembling, InChIKey deduplication, MRR@25) adds no new package:
+# it uses RDKit (`rdMolStandardize.TautomerEnumerator`, `Chem.MolToInchiKey`) and the
+# standard library (`sqlite3`, `hashlib`, `itertools`). The InChIKey support comes from
+# the InChI library compiled into the `rdkit` wheel, so keep `rdkit>=2024.9`.
