@@ -1,3 +1,5 @@
 *.parquet
 *.csv
 .venv/
+data_cache/
+*.sqlite*
